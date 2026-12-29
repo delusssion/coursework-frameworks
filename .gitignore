@@ -6,3 +6,10 @@ __pycache__/
 *.pyc
 .DS_Store
 data/cache/
+data/enriched/synthetic/images/
+data/enriched/synthetic/backgrounds/
+dist/
+report/
+reports/runs/*.log
+!reports/runs/timing.log
+reports/runs_epochs/*.log

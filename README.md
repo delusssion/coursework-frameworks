@@ -39,6 +39,15 @@
     ├── annotation_sheets.py           (опционально) листы разметки Excel для людей
     ├── annotation_merge.py            сборка разметки, κ, арбитраж, итоговый датасет
     ├── agreement.py                   согласие разметчиков (P_o, Cohen's κ, матрица)
+    ├── splits.py                      фолды, тест, защита от утечек
+    ├── synth_text.py                  генерация и отбор синтетических текстов
+    ├── synth_image.py                 генерация и отбор синтетических фото
+    ├── synth_quality.py               метрики качества синтетики
+    ├── train.py                       обучение моделей, шум, время, память
+    ├── results.py                     сводка результатов по фолдам
+    ├── equal_epochs.py                контрольный опыт с равным числом эпох
+    ├── eda_extra.py                   частоты слов, цвет и контраст фото
+    ├── labelstudio_export.py          задания и конфигурации для Label Studio (Scibox)
     ├── download.py                    загрузка датасетов
     ├── eda_text.py                    EDA текстов
     └── eda_images.py                  EDA изображений
@@ -70,8 +79,28 @@ jupyter lab notebooks/01_eda_before_enrichment.ipynb
 | tabulate | 0.9 | таблицы в отчётах Markdown |
 | openpyxl | 3.x | листы разметки Excel |
 | JupyterLab, nbconvert | — | ноутбуки |
+| PyTorch, torchvision | 2.16.0, 0.29.2 | обучение TextCNN и ResNet-18 с нуля, Inception v3 для FID/KID |
+| MLX, mlx-lm | 0.33.0, 0.32.2 | запуск Qwen3-8B (4 бита): генерация, обратный перевод и проверка текстов |
+| diffusers, transformers, accelerate | 0.43.0, 5.27.1, 1.16.0 | запуск SD-Turbo: синтетические фото |
+| OpenCV | 5.1.0 | выделение предмета и замена фона |
+| SciPy | 1.18.1 | статистические критерии |
+| psutil | 7.2.2 | измерение памяти |
 
-Будут добавлены на следующих этапах: PyTorch + torchvision (CNN), albumentations (аугментации), Label Studio (разметка), Telethon / VK API (сбор данных).
+## Синтетика и эксперименты
+
+```bash
+python -m src.splits                                   # фолды и тест, seed 42
+python -m src.synth_text generate                      # тексты: Qwen3-8B; затем check, augment, finalize
+python -m src.synth_image backgrounds                  # фото: SD-Turbo; затем diffusion, classic, finalize
+python -m src.synth_quality text                       # перплексия, t-SNE; image — FID/KID, t-SNE
+python -m src.train --task text --series main --variant R+S   # варианты: R, R+H, R+s, R+H+s, R+S, R+H+S
+python -m src.equal_epochs                             # контроль длительности обучения: R и R+S
+python -m src.results                                  # сводные таблицы и графики в reports/results/
+```
+
+`R` — исходные данные, `H` — ручные, `s` — синтетика в объёме ручных, `S` — вся синтетика. Серия `small` — обучение на 300 исходных объектах.
+
+Синтетические фото (`data/enriched/synthetic/images/`) в репозиторий не входят, они лежат в архиве датасета.
 
 ## Ручное обогащение и разметка
 
@@ -84,7 +113,3 @@ python -m src.annotation_merge    # κ, отчёт в reports/annotation/, ит�
 Источники: тексты — [skoltech-nlp/inappropriate-sensitive-topics](https://github.com/skoltech-nlp/inappropriate-sensitive-topics) (CC BY-NC-SA 4.0), фото — [TrashBox](https://github.com/nikhilvenkatkumsetty/TrashBox) (при использовании требуется ссылка на статью авторов).
 
 Разметка: разметчик A — Шалыгин Ярослав (`labels_A_shalygin.csv`), разметчик B — Соколов Александр (`labels_B_sokolov.csv`), по codebook v1.1; расхождения разобраны вместе (`arbitration.csv`). Подробности — в журнале.
-
-## Использование генеративных моделей
-
-Протокол — [docs/llm_protocol.md](docs/llm_protocol.md).

@@ -10,3 +10,13 @@ nbconvert
 scikit-learn>=1.3
 tabulate>=0.9
 openpyxl>=3.1
+scipy>=1.13
+psutil>=6.0
+torch>=2.6
+torchvision>=0.21
+# синтетика (mlx работает только на Apple Silicon)
+opencv-python-headless>=4.10
+diffusers>=0.32
+transformers>=4.48
+accelerate>=1.2
+mlx-lm>=0.28; sys_platform == "darwin" and platform_machine == "arm64"
