@@ -1,0 +1,14 @@
+<View>
+  <Text name="obj" value="$text"/>
+  <Choices name="label" toName="obj" choice="single" required="true" showInline="true">
+    <Choice value="positive" hint="явная или неявная положительная эмоция/оценка; желание хорошего; хороший опыт"/>
+    <Choice value="negative" hint="отрицательная эмоция/оценка; сарказм; «не хочу»; плохой опыт; «скучаю»"/>
+    <Choice value="neutral" hint="факт, вопрос, совет, новость, «да/нет/ок»; смайлики — единственный признак эмоции"/>
+    <Choice value="speech" hint="главное — спасибо, привет, поздравление, пожелание, извинение"/>
+    <Choice value="skip" hint="тональность неясна, нужен контекст, шутка/стихи, не русский, спам"/>
+  </Choices>
+  <Choices name="unsure" toName="obj" choice="single" showInline="true">
+    <Choice value="сомневаюсь"/>
+  </Choices>
+  <TextArea name="comment" toName="obj" placeholder="Комментарий" rows="2"/>
+</View>

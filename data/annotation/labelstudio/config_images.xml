@@ -1,0 +1,16 @@
+<View>
+  <Image name="obj" value="$image" maxWidth="500px"/>
+  <Choices name="label" toName="obj" choice="single" required="true" showInline="true">
+    <Choice value="cardboard" hint="гофрокартон, коробки, яичные лотки, прессованный картон"/>
+    <Choice value="paper" hint="листы, газеты, журналы, бумажные пакеты, чеки"/>
+    <Choice value="glass" hint="бутылки, банки, флаконы (не керамика, не украшения)"/>
+    <Choice value="metal" hint="банки, жесть, баллончики, крышки, фольга"/>
+    <Choice value="plastic" hint="ПЭТ, флаконы, контейнеры, пакеты, пластиковые стаканы"/>
+    <Choice value="trash" hint="тетрапак, бумажные стаканы, окурки, маски, перчатки, грязное"/>
+    <Choice value="exclude" hint="рисунок/постер, не отход, несколько разных материалов, не видно предмет"/>
+  </Choices>
+  <Choices name="unsure" toName="obj" choice="single" showInline="true">
+    <Choice value="сомневаюсь"/>
+  </Choices>
+  <TextArea name="comment" toName="obj" placeholder="Комментарий" rows="2"/>
+</View>
