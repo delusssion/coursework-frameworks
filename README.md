@@ -46,6 +46,7 @@
     ├── train.py                       обучение моделей, шум, время, память
     ├── results.py                     сводка результатов по фолдам
     ├── equal_epochs.py                контрольный опыт с равным числом эпох
+    ├── loss_compare.py                сравнение кривых потерь между вариантами
     ├── eda_extra.py                   частоты слов, цвет и контраст фото
     ├── labelstudio_export.py          задания и конфигурации для Label Studio (Scibox)
     ├── download.py                    загрузка датасетов
@@ -95,6 +96,7 @@ python -m src.synth_image backgrounds                  # фото: SD-Turbo; з�
 python -m src.synth_quality text                       # перплексия, t-SNE; image — FID/KID, t-SNE
 python -m src.train --task text --series main --variant R+S   # варианты: R, R+H, R+s, R+H+s, R+S, R+H+S
 python -m src.equal_epochs                             # контроль длительности обучения: R и R+S
+python -m src.loss_compare                             # сравнение кривых потерь
 python -m src.results                                  # сводные таблицы и графики в reports/results/
 ```
 
